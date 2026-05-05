@@ -1,6 +1,7 @@
 name: Bai07 Automated PR Review
 
 on:
+  push:
   pull_request:
 
 permissions:
@@ -25,7 +26,11 @@ jobs:
       - name: Run tests
         run: mvn -B test
 
+      - name: Run Maven Checkstyle
+        run: mvn -B checkstyle:check
+
       - name: Comment Checkstyle findings on pull request
+        if: github.event_name == 'pull_request'
         uses: reviewdog/action-checkstyle@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
