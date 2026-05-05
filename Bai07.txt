@@ -1,0 +1,20 @@
+Workflow thuc hien:
+
+- Chay unit test bang Maven.
+- Chay Checkstyle de phat hien loi dinh dang code.
+- Dung `reviewdog/action-checkstyle` de binh luan truc tiep vao Pull Request.
+
+Branch protection rules duoc cau hinh trong GitHub repository settings, khong nam trong
+ma nguon. Cau hinh de xuat cho nhanh `main`:
+
+- Bat buoc tao Pull Request truoc khi merge.
+- Bat buoc status checks phai thanh cong.
+- Chon workflow `Bai07 Automated PR Review` lam check bat buoc.
+- Khong cho merge khi test that bai hoac Checkstyle con loi.
+
+Cach xac minh:
+
+1. Tao mot Pull Request co loi Checkstyle co y, vi du unused import.
+2. Kiem tra reviewdog co binh luan vao dung dong loi hay khong.
+3. Sua loi va push lai.
+4. Xac nhan check xanh va nut merge duoc mo khoa.
