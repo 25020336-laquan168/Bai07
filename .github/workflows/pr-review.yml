@@ -27,13 +27,15 @@ jobs:
         run: mvn -B test
 
       - name: Run Maven Checkstyle
+        if: github.event_name == 'push'
         run: mvn -B checkstyle:check
 
       - name: Comment Checkstyle findings on pull request
         if: github.event_name == 'pull_request'
-        uses: reviewdog/action-checkstyle@v1
+        uses: dbelyaev/action-checkstyle@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           reporter: github-pr-review
-          checkstyle_flags: '-c checkstyle.xml src/main/java'
-          fail_on_error: true
+          checkstyle_config: checkstyle.xml
+          level: error
+          fail_level: any
